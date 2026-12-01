@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"/>
   <img src="https://img.shields.io/badge/Jupyter-Notebooks-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter"/>
-  <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge" alt="Project status"/>
+  <img src="https://img.shields.io/badge/Status-Completed-green?style=for-the-badge" alt="Project status"/>
 </p>
 
 *An end-to-end analytics project using public EV charging-session data from Palo Alto, California.*
@@ -29,16 +29,14 @@ This project analyzes public charging-session records from Palo Alto to study ch
 
 ## 🎯 Objectives
 
-| Workstream | Objective | Planned methods / outputs |
+| Workstream | Objective | Implemented methods & key outputs |
 |---|---|---|
-| **NV1 · Data Quality** | Validate and prepare raw charging-session records for analysis. | Data-quality rules, anomaly flags, feature engineering, exploratory analysis |
-| **NV2 · Behavior Analysis** | Identify distinct charging and occupancy behavior patterns. | K-Means / GMM clustering, behavioral profiles |
-| **NV3 · Policy Evaluation** | Compare session behavior before and after the pricing-policy change and explore idle-fee scenarios. | Pre/post comparison, nonparametric tests, effect sizes, scenario analysis |
-| **NV4 · Station Benchmarking** | Compare station or site performance using clearly defined operational indicators. | Utilization metrics, quadrant analysis, TOPSIS where appropriate |
-| **NV5 · Demand Forecasting** | Forecast charging demand or occupied-port counts over time. | Time-based validation, baseline models, machine-learning models, MAE / RMSE |
-| **Decision Support** | Turn results into actionable operational recommendations. | Evidence-based suggestions for idle-fee design, utilization, and capacity planning |
-
-*Methods are planned workstreams; final model choices and conclusions will be documented alongside the completed experiments.*
+| **NV1 · Data Quality** | Validate and prepare raw charging-session records for analysis. | Deduplication, duration/power/timestamp flags (`259,356` NV1-valid sessions), `sessions_clean.parquet`, `sessions_features.parquet`, audit scorecard |
+| **NV2 · Behavior Analysis** | Identify distinct charging and occupancy behavior patterns. | K-Means (`k = 4`, split-half ARI `0.9948`) vs. DBSCAN comparison on `258,720` sessions; long-idle cluster (`2.67%` sessions, `41.20%` idle hours) |
+| **NV3 · Policy Evaluation** | Compare session behavior before and after the August 1, 2017 pricing change. | Pre/post Cliff's Delta with 2,000-rep user-level cluster bootstrap & Holm reference, `New_Post` user stratification, 20-minute bunching check |
+| **NV4 · Station Benchmarking** | Benchmark 33 eligible stations ($\ge 500$ sessions; `258,836` sessions) across 6 operational criteria. | Min-Max normalization, Entropy vs. Equal weights, deterministic TOPSIS (`src/topsis.py`), S0–S6 sensitivity analysis |
+| **NV5 · Demand Forecasting** | Forecast 15-minute `occupancy_ports` and `session_arrivals` across 9 site clusters. | Chronological train/val/test + 2020 stress splits, `t-1`/zero baselines, Ridge, Random Forest, XGBoost (`-4.72%` RMSE vs `t-1` on 2019 H2 test), block bootstrap |
+| **Decision Support** | Turn results into actionable operational recommendations. | Targeted idle-fee pilots, time-of-use pricing, capacity review criteria, and IEEE-formatted paper draft (`reports/paper_draft.tex`) |
 
 ## 🗂️ Repository Structure
 
@@ -129,7 +127,7 @@ For the complete workflow, see the [Vietnamese NV1–NV5 team run guide](docs/HU
 - **Environment:** Jupyter Notebook
 - **Visualization:** Matplotlib / Seaborn and other project-selected plotting tools
 - **Data storage:** CSV and Parquet, where appropriate
-- **Testing:** pytest, if implemented
+- **Testing:** pytest (37 automated tests covering data integrity, NV4/TOPSIS, and NV5 anti-leakage)
 
 The definitive dependency list is maintained in `requirements.txt`. The stack above describes the intended workflow; packages should be considered project dependencies only when they are actually listed and used.
 
@@ -185,6 +183,18 @@ If `src/run_pipeline.py` is implemented and configured, the NV1 pipeline may als
 python -m src.run_pipeline
 ```
 
+### 6. Run automated tests
+
+```bash
+pytest
+```
+
+Or on Windows without activating `.venv`:
+
+```powershell
+.\.venv\Scripts\pytest.exe -q
+```
+
 ## ✅ Reproducibility & Data Integrity
 
 - Keep raw data immutable; write cleaned and derived data to separate locations.
@@ -211,7 +221,7 @@ Depending on the final implementation, the repository may contain:
 - **Course:** IS403 — Business Analyst
 - **Project:** EV Charging Analytics
 - **Case study:** Public EV charging infrastructure in Palo Alto, California
-- **Status:** In development
+- **Status:** Completed
 
 ---
 

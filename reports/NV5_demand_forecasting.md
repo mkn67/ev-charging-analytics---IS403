@@ -1,6 +1,6 @@
 # NV5 — Dự báo occupancy cổng và session arrivals (mục 3.5.1–3.5.2)
 
-> Rà soát ngày 19/11/2026: notebook đã được sửa giao thức chọn cấu hình, baseline, stress test và lịch Palo Alto. Các metric mô tả bên dưới thuộc báo cáo/lượt chạy trước, không tự động đại diện cho notebook đã sửa. Xem [bản kiểm chứng phương pháp](NV5_method_audit_20261119.md) và bộ kết quả mới tại `outputs/nv5/method_audit_20261119/` trước khi cập nhật mục 4.5.
+> Đã đồng bộ số liệu với lượt rà soát phương pháp ngày 19/11/2026 (`outputs/nv5_method_review_20261119/` và [NV5_method_audit_20261119.md](NV5_method_audit_20261119.md)).
 
 ## 3.5.1. Định nghĩa mục tiêu và tạo chuỗi 15 phút
 
@@ -59,9 +59,9 @@ Notebook xuất `outputs/nv5/timeseries_15min.csv` với các cột `cluster_id`
 
 Cell audit đọc `sessions_features.parquet`: 259.356 phiên hợp lệ, trong đó 12 phiên thời lượng bằng 0 bị loại khỏi chuỗi; 139 cách ghi `port_id` gốc chuẩn hóa thành 117 ID cổng. Lần chạy hiện tại có 9 cụm × 2 mục tiêu × 7 mô hình × 3 giai đoạn = 378 dòng metric. Bảng metric đầy đủ ở `outputs/nv5/nv5_model_comparison.csv`; dự báo ở `outputs/nv5/baseline_predictions.csv`; audit chuỗi ở `outputs/nv5/data_audit.json`.
 
-Trung bình theo 9 cụm trên **test nửa cuối 2019**: với occupancy, XGBoost có MAE 0,2703 cổng, RMSE 0,4650, R² 0,9131; Random Forest có 0,2796/0,4703/0,9117; baseline `t-1` có 0,2148/0,4883/0,9045. XGBoost giảm RMSE so với `t-1` khoảng 4,8% nhưng MAE cao hơn khoảng 25,9%; không thể kết luận XGBoost tốt nhất theo mọi thước đo. Với arrivals, XGBoost có MAE 0,2141 phiên, RMSE 0,3625, R² 0,2165; Random Forest có 0,2206/0,3635/0,2120. R² arrivals thấp cho thấy khả năng giải thích biến động theo khung 15 phút còn hạn chế.
+Trung bình đều trên **8 cụm có mục tiêu không hằng** ở **test nửa cuối 2019** (tách riêng cụm hằng `SHERMAN` để tránh quy ước `R² = 1` kéo ảo trung bình): với occupancy, XGBoost có MAE `0,3043` cổng, RMSE `0,5234`, R² `0,9022`; Random Forest có `0,3136 / 0,5282 / 0,9009`; baseline `t-1` có `0,2416 / 0,5493 / 0,8926`. XGBoost giảm RMSE so với `t-1` khoảng **4,72%** nhưng MAE cao hơn khoảng **25,95%**; không thể kết luận XGBoost tốt nhất theo mọi thước đo. Với arrivals, Random Forest có MAE `0,2438`, RMSE `0,4073`, R² `0,1188` — nhỉnh hơn nhẹ so với XGBoost (`0,2395 / 0,4076 / 0,1189`) về RMSE; Historical Mean đạt `0,2178 / 0,4289 / 0,0370` (và đối chứng luôn dự báo 0 đạt MAE `0,1716`, RMSE `0,4698` do 85,54% khung bằng 0). R² arrivals thấp cho thấy khả năng giải thích biến động theo khung 15 phút còn hạn chế.
 
-Trên **stress 2020**, occupancy XGBoost có MAE/RMSE 0,1473/0,3226, trong khi `t-1` là 0,0996/0,3226; dự báo `t-1` tốt hơn về MAE và gần bằng về RMSE. Với arrivals, Ridge có RMSE 0,2419 so với XGBoost 0,2463. Vì vậy không nên khẳng định XGBoost ổn định vượt mọi baseline khi điều kiện vận hành thay đổi. Các chỉ số trên là trung bình đều theo cụm, không phải metric gộp theo mọi timestamp.
+Trên **stress 2020** (trung bình đều trên 9 cụm có biến động): occupancy XGBoost có MAE/RMSE `0,1462 / 0,322145`, thấp hơn rất nhẹ so với `t-1` (`0,0996 / 0,322563`) về RMSE nhưng cao hơn về MAE. Với arrivals, Ridge có RMSE thấp nhất (`0,2419` so với XGBoost `0,2438`). Vì vậy không nên khẳng định XGBoost ổn định vượt mọi baseline khi điều kiện vận hành thay đổi. Các chỉ số trên là trung bình đều theo cụm, không phải metric gộp theo mọi timestamp.
 
 Chạy test:
 

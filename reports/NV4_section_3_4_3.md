@@ -55,66 +55,66 @@ $$CC_i = \frac{D_i^-}{D_i^+ + D_i^-}, \quad CC_i \in [0, 1]$$
 - $CC_i \to 1$: Trạm sạc có cấu hình hiệu suất tiệm cận nghiệm lý tưởng dương và cách xa nghiệm âm.
 - $CC_i \to 0$: Trạm sạc tiệm cận nghiệm lý tưởng âm.
 - **Lưu ý cốt lõi:** Điểm số $CC_i$ là một **thước đo xếp hạng đa tiêu chí tương đối nội bộ mạng lưới**, tuyệt đối không phải là tỷ lệ phần trăm hiệu suất vận hành tuyệt đối hay hiệu suất sử dụng cổng sạc vật lý.
-- Thứ hạng chính thức được xác định bằng cách sắp xếp 33 trạm sạc theo thứ tự $CC_i$ giảm dần (áp dụng quy tắc giải quyết đồng hạng xác định `method="min"`).
+- Thứ hạng chính thức được xác định bằng cách sắp xếp 33 trạm sạc theo thứ tự $CC_i$ giảm dần (sử dụng đầy đủ độ chính xác dấu phẩy động; nếu đồng hạng tuyệt đối sẽ phá vỡ đồng hạng xác định theo thứ tự chữ cái tên trạm, `kind="mergesort"`).
 
 ---
 
 ### e) Kết quả xếp hạng theo Entropy và Equal Weighting
 
-Áp dụng quy trình tính toán trên toàn bộ 33 trạm sạc hợp lệ của thành phố Palo Alto, thu được bảng kết quả xếp hạng tổng hợp đối sánh giữa Trọng số Entropy và Trọng số đều:
+Áp dụng quy trình tính toán trên toàn bộ 33 trạm sạc hợp lệ của thành phố Palo Alto ($258.836$ phiên sạc thuộc 33 trạm trên tổng số $258.875$ phiên hợp lệ NV4), thu được bảng kết quả xếp hạng tổng hợp đối sánh giữa Trọng số Entropy và Trọng số đều:
 
 **Bảng 3.7. Bảng xếp hạng hiệu suất TOPSIS hoàn chỉnh cho 33 trạm sạc Palo Alto**
 
 | STT | Tên trạm sạc | Số phiên sạc ($C_1$) | Điểm TOPSIS (Entropy) | Hạng Entropy | Điểm TOPSIS (Trọng số đều) | Hạng Đều | Độ lệch thứ hạng ($|\Delta \text{Rank}|$) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | PALO ALTO CA / HAMILTON #2 | 23.666 | **0,7228** | **1** | 0,6721 | 2 | 1 |
-| 2 | PALO ALTO CA / WEBSTER #1 | 14.394 | **0,6470** | **2** | **0,6739** | **1** | 1 |
-| 3 | PALO ALTO CA / WEBSTER #2 | 12.644 | 0,6045 | 3 | 0,6476 | 3 | 0 |
-| 4 | PALO ALTO CA / HAMILTON #1 | 14.825 | 0,5119 | 4 | 0,5548 | 9 | 5 |
-| 5 | PALO ALTO CA / HIGH #4 | 13.836 | 0,5069 | 5 | 0,5545 | 10 | 5 |
-| 6 | PALO ALTO CA / WEBSTER #3 | 10.458 | 0,4926 | 6 | 0,5843 | 6 | 0 |
-| 7 | PALO ALTO CA / BRYANT #2 | 14.289 | 0,4834 | 7 | 0,5328 | 16 | **9** |
-| 8 | PALO ALTO CA / HIGH #1 | 10.738 | 0,4787 | 8 | 0,5597 | 8 | 0 |
-| 9 | PALO ALTO CA / TED THOMPSON #1 | 9.798 | 0,4731 | 9 | 0,6102 | 4 | 5 |
-| 10 | PALO ALTO CA / BRYANT #1 | 13.402 | 0,4714 | 10 | 0,5432 | 13 | 3 |
-| 11 | PALO ALTO CA / TED THOMPSON #2 | 2.217 | 0,3961 | 11 | **0,6006** | **5** | **6** |
-| 12 | PALO ALTO CA / MPL #6 | 8.970 | 0,3905 | 12 | 0,5204 | 21 | **9** |
-| 13 | PALO ALTO CA / HIGH #3 | 8.306 | 0,3836 | 13 | 0,5276 | 19 | 6 |
-| 14 | PALO ALTO CA / CAMBRIDGE #1 | 11.148 | 0,3776 | 14 | 0,4900 | 25 | **11** |
-| 15 | PALO ALTO CA / BRYANT #4 | 3.594 | 0,3072 | 15 | 0,5743 | 7 | **8** |
-| 16 | PALO ALTO CA / RINCONADA LIB 1 | 6.203 | 0,3060 | 16 | 0,5309 | 18 | 2 |
-| 17 | PALO ALTO CA / RINCONADA LIB 3 | 6.489 | 0,3557 | 17 | 0,5230 | 20 | 3 |
-| 18 | PALO ALTO CA / RINCONADA LIB 2 | 5.541 | 0,3509 | 18 | 0,5310 | 17 | 1 |
-| 19 | PALO ALTO CA / MPL #4 | 7.757 | 0,3495 | 19 | 0,5111 | 23 | 4 |
-| 20 | PALO ALTO CA / HIGH #2 | 6.917 | 0,3495 | 20 | 0,5115 | 22 | 2 |
-| 21 | PALO ALTO CA / MPL #5 | 7.520 | 0,3472 | 21 | 0,5080 | 24 | 3 |
-| 22 | PALO ALTO CA / BRYANT #6 | 5.847 | 0,3347 | 22 | 0,5402 | 14 | **8** |
-| 23 | PALO ALTO CA / BRYANT #5 | 5.313 | 0,3251 | 23 | 0,5342 | 15 | **8** |
-| 24 | PALO ALTO CA / TED THOMPSON #3 | 2.451 | 0,3229 | 24 | 0,5533 | 11 | **13** |
-| 25 | PALO ALTO CA / CAMBRIDGE #2 | 9.237 | 0,3167 | 25 | 0,4690 | 27 | 2 |
-| 26 | PALO ALTO CA / TED THOMPSON #4 | 2.221 | 0,3136 | 26 | 0,5454 | 12 | **14** |
-| 27 | PALO ALTO CA / BRYANT #3 | 4.463 | 0,2685 | 27 | 0,4729 | 26 | 1 |
-| 28 | PALO ALTO CA / MPL #2 | 1.528 | 0,2102 | 28 | **0,2692** | **33** | 5 |
-| 29 | PALO ALTO CA / CAMBRIDGE #5 | 4.550 | 0,1968 | 29 | 0,4189 | 29 | 0 |
-| 30 | PALO ALTO CA / CAMBRIDGE #3 | 4.472 | 0,1900 | 30 | 0,4192 | 28 | 2 |
-| 31 | PALO ALTO CA / MPL #1 | 1.043 | 0,1885 | 31 | 0,2796 | 32 | 1 |
-| 32 | PALO ALTO CA / MPL #3 | 1.418 | 0,1797 | 32 | 0,2810 | 31 | 1 |
-| 33 | PALO ALTO CA / CAMBRIDGE #4 | 3.426 | **0,1710** | **33** | 0,4041 | 30 | 3 |
+| 1 | PALO ALTO CA / HAMILTON #2 | 23.682 | **0,7233** | **1** | 0,6723 | 2 | 1 |
+| 2 | PALO ALTO CA / WEBSTER #1 | 14.408 | **0,6476** | **2** | **0,6749** | **1** | 1 |
+| 3 | PALO ALTO CA / WEBSTER #2 | 12.654 | 0,6046 | 3 | 0,6478 | 3 | 0 |
+| 4 | PALO ALTO CA / HAMILTON #1 | 14.836 | 0,5121 | 4 | 0,5551 | 9 | 5 |
+| 5 | PALO ALTO CA / HIGH #4 | 13.844 | 0,5070 | 5 | 0,5547 | 10 | 5 |
+| 6 | PALO ALTO CA / WEBSTER #3 | 10.467 | 0,4925 | 6 | 0,5845 | 6 | 0 |
+| 7 | PALO ALTO CA / BRYANT #2 | 14.296 | 0,4836 | 7 | 0,5332 | 16 | **9** |
+| 8 | PALO ALTO CA / HIGH #1 | 10.746 | 0,4785 | 8 | 0,5598 | 8 | 0 |
+| 9 | PALO ALTO CA / TED THOMPSON #1 | 9.804 | 0,4729 | 9 | 0,6103 | 4 | 5 |
+| 10 | PALO ALTO CA / BRYANT #1 | 13.406 | 0,4716 | 10 | 0,5437 | 13 | 3 |
+| 11 | PALO ALTO CA / TED THOMPSON #2 | 2.217 | 0,3954 | 11 | **0,6006** | **5** | **6** |
+| 12 | PALO ALTO CA / MPL #6 | 8.979 | 0,3904 | 12 | 0,5204 | 21 | **9** |
+| 13 | PALO ALTO CA / HIGH #3 | 8.311 | 0,3832 | 13 | 0,5278 | 19 | 6 |
+| 14 | PALO ALTO CA / CAMBRIDGE #1 | 11.154 | 0,3776 | 14 | 0,4903 | 25 | **11** |
+| 15 | PALO ALTO CA / BRYANT #4 | 3.594 | 0,3665 | 15 | 0,5743 | 7 | **8** |
+| 16 | PALO ALTO CA / RINCONADA LIB 1 | 6.207 | 0,3657 | 16 | 0,5312 | 18 | 2 |
+| 17 | PALO ALTO CA / RINCONADA LIB 3 | 6.492 | 0,3550 | 17 | 0,5230 | 20 | 3 |
+| 18 | PALO ALTO CA / RINCONADA LIB 2 | 5.544 | 0,3505 | 18 | 0,5313 | 17 | 1 |
+| 19 | PALO ALTO CA / HIGH #2 | 6.921 | 0,3496 | 19 | 0,5123 | 22 | 3 |
+| 20 | PALO ALTO CA / MPL #4 | 7.758 | 0,3491 | 20 | 0,5112 | 23 | 3 |
+| 21 | PALO ALTO CA / MPL #5 | 7.526 | 0,3469 | 21 | 0,5080 | 24 | 3 |
+| 22 | PALO ALTO CA / BRYANT #6 | 5.848 | 0,3340 | 22 | 0,5402 | 14 | **8** |
+| 23 | PALO ALTO CA / BRYANT #5 | 5.315 | 0,3245 | 23 | 0,5342 | 15 | **8** |
+| 24 | PALO ALTO CA / TED THOMPSON #3 | 2.451 | 0,3221 | 24 | 0,5533 | 11 | **13** |
+| 25 | PALO ALTO CA / CAMBRIDGE #2 | 9.245 | 0,3167 | 25 | 0,4694 | 27 | 2 |
+| 26 | PALO ALTO CA / TED THOMPSON #4 | 2.221 | 0,3129 | 26 | 0,5454 | 12 | **14** |
+| 27 | PALO ALTO CA / BRYANT #3 | 4.466 | 0,2681 | 27 | 0,4731 | 26 | 1 |
+| 28 | PALO ALTO CA / MPL #2 | 1.531 | 0,2100 | 28 | **0,2695** | **33** | 5 |
+| 29 | PALO ALTO CA / CAMBRIDGE #5 | 4.551 | 0,1965 | 29 | 0,4194 | 28 | 1 |
+| 30 | PALO ALTO CA / CAMBRIDGE #3 | 4.472 | 0,1892 | 30 | 0,4192 | 29 | 1 |
+| 31 | PALO ALTO CA / MPL #1 | 1.044 | 0,1880 | 31 | 0,2803 | 32 | 1 |
+| 32 | PALO ALTO CA / MPL #3 | 1.420 | 0,1793 | 32 | 0,2820 | 31 | 1 |
+| 33 | PALO ALTO CA / CAMBRIDGE #4 | 3.426 | **0,1701** | **33** | 0,4043 | 30 | 3 |
 
 **Bảng 3.8. Đối chiếu nhóm dẫn đầu (Top 5) và nhóm cuối bảng (Bottom 5)**
 
 | Phân nhóm | Xếp hạng theo Trọng số Entropy | Xếp hạng theo Trọng số đều (Equal Weighting) |
 | :--- | :--- | :--- |
-| **Top 1** | **HAMILTON #2** ($CC = 0,7228$) | **WEBSTER #1** ($CC = 0,6739$) |
-| **Top 2** | **WEBSTER #1** ($CC = 0,6470$) | **HAMILTON #2** ($CC = 0,6721$) |
-| **Top 3** | **WEBSTER #2** ($CC = 0,6045$) | **WEBSTER #2** ($CC = 0,6476$) |
-| **Top 4** | **HAMILTON #1** ($CC = 0,5119$) | **TED THOMPSON #1** ($CC = 0,6102$) |
-| **Top 5** | **HIGH #4** ($CC = 0,5069$) | **TED THOMPSON #2** ($CC = 0,6006$) |
-| *Bottom 29* | CAMBRIDGE #5 ($CC = 0,1968$) | CAMBRIDGE #5 ($CC = 0,4189$) |
-| *Bottom 30* | CAMBRIDGE #3 ($CC = 0,1900$) | CAMBRIDGE #4 ($CC = 0,4041$) |
-| *Bottom 31* | MPL #1 ($CC = 0,1885$) | MPL #3 ($CC = 0,2810$) |
-| *Bottom 32* | MPL #3 ($CC = 0,1797$) | MPL #1 ($CC = 0,2796$) |
-| *Bottom 33* | **CAMBRIDGE #4** ($CC = 0,1710$) | **MPL #2** ($CC = 0,2692$) |
+| **Top 1** | **HAMILTON #2** ($CC = 0,7233$) | **WEBSTER #1** ($CC = 0,6749$) |
+| **Top 2** | **WEBSTER #1** ($CC = 0,6476$) | **HAMILTON #2** ($CC = 0,6723$) |
+| **Top 3** | **WEBSTER #2** ($CC = 0,6046$) | **WEBSTER #2** ($CC = 0,6478$) |
+| **Top 4** | **HAMILTON #1** ($CC = 0,5121$) | **TED THOMPSON #1** ($CC = 0,6103$) |
+| **Top 5** | **HIGH #4** ($CC = 0,5070$) | **TED THOMPSON #2** ($CC = 0,6006$) |
+| *Bottom 29* | CAMBRIDGE #5 ($CC = 0,1965$) | CAMBRIDGE #3 ($CC = 0,4192$) |
+| *Bottom 30* | CAMBRIDGE #3 ($CC = 0,1892$) | CAMBRIDGE #4 ($CC = 0,4043$) |
+| *Bottom 31* | MPL #1 ($CC = 0,1880$) | MPL #3 ($CC = 0,2820$) |
+| *Bottom 32* | MPL #3 ($CC = 0,1793$) | MPL #1 ($CC = 0,2803$) |
+| *Bottom 33* | **CAMBRIDGE #4** ($CC = 0,1701$) | **MPL #2** ($CC = 0,2695$) |
 
 ![Biểu đồ điểm TOPSIS](figures/hinh_3_7_diem_topsis.png)
 *Hình 3.7. Điểm số TOPSIS của 33 trạm sạc dưới hai phương pháp gán trọng số (sắp xếp tăng dần theo điểm số Entropy).*
@@ -126,15 +126,15 @@ $$CC_i = \frac{D_i^-}{D_i^+ + D_i^-}, \quad CC_i \in [0, 1]$$
 *Hình 3.9. Tương quan điểm số TOPSIS giữa Trọng số Entropy và Trọng số đều cùng các trạm sạc nhạy cảm điển hình.*
 
 *Diễn giải các dịch chuyển thứ hạng đáng chú ý:*
-1. **Sự ổn định ở nhóm xuất sắc nhất:** Ba trạm `HAMILTON #2`, `WEBSTER #1`, và `WEBSTER #2` chiếm lĩnh tuyệt đối Top 3 trong cả hai phương pháp. `HAMILTON #2` dẫn đầu về quy mô giao dịch ($23.666$ phiên, $191.136$ kWh), trong khi `WEBSTER #1` đạt chất lượng phiên sạc rất cao ($9,63$ kWh/phiên, thời gian sạc hữu ích $2,15$ giờ) kết hợp với tỷ lệ chiếm dụng thấp.
+1. **Sự ổn định ở nhóm xuất sắc nhất:** Ba trạm `HAMILTON #2`, `WEBSTER #1`, và `WEBSTER #2` chiếm lĩnh tuyệt đối Top 3 trong cả hai phương pháp. `HAMILTON #2` dẫn đầu về quy mô giao dịch ($23.682$ phiên, $191.268$ kWh), trong khi `WEBSTER #1` đạt chất lượng phiên sạc rất cao ($9,64$ kWh/phiên, thời gian sạc hữu ích $2,15$ giờ) kết hợp với tỷ lệ chiếm dụng thấp.
 2. **Cụm trạm Ted Thompson hưởng lợi mạnh dưới Trọng số đều:**
    - `TED THOMPSON #4`: Dịch chuyển thăng hạng tới **14 bậc** (từ hạng 26 ở Entropy vọt lên hạng 12 ở Trọng số đều).
    - `TED THOMPSON #3`: Thăng hạng **13 bậc** (từ hạng 24 lên hạng 11).
    - `TED THOMPSON #2`: Thăng hạng **6 bậc** (từ hạng 11 lên vị trí Top 5).  
-   *Nguyên nhân:* Cụm trạm Ted Thompson có lưu lượng khiêm tốn ($2.200 - 2.400$ phiên sạc), khiến điểm số Entropy bị kéo giảm mạnh do hai biến $C_1, C_2$ chiếm $57,1\%$ trọng số. Tuy nhiên, ở cấp độ từng phiên sạc, trạm này vận hành cực kỳ chuẩn mực: điện năng bình quân cao ($11,19$ kWh/phiên), tỷ lệ nhàn rỗi rất thấp ($8,01\%$) và chỉ có $2,35\%$ phiên chiếm dụng nặng. Khi chuyển sang Trọng số đều, giá trị vận hành chất lượng này được phản ánh xứng đáng.
+   *Nguyên nhân:* Cụm trạm Ted Thompson có lưu lượng khiêm tốn ($2.200 - 2.451$ phiên sạc), khiến điểm số Entropy bị kéo giảm mạnh do hai biến $C_1, C_2$ chiếm $57,21\%$ trọng số. Tuy nhiên, ở cấp độ từng phiên sạc, trạm này vận hành cực kỳ chuẩn mực: điện năng bình quân cao ($11,19$ kWh/phiên tại `TED THOMPSON #2`), tỷ lệ nhàn rỗi rất thấp ($8,01\%$) và chỉ có $2,35\%$ phiên chiếm dụng nặng. Khi chuyển sang Trọng số đều, giá trị vận hành chất lượng này được phản ánh xứng đáng.
 3. **Cụm trạm Cambridge sụt giảm thứ bậc dưới Trọng số đều:**
    - `CAMBRIDGE #1`: Bị tụt lùi **11 bậc** (từ hạng 14 ở Entropy xuống hạng 25 ở Trọng số đều).  
-   *Nguyên nhân:* Trạm có lượng giao dịch lớn ($11.148$ phiên sạc), tạo lợi thế ảo trong mô hình Entropy. Khi san bằng trọng số, nhược điểm về hiệu suất tiêu thụ thấp ($7,21$ kWh/phiên) và tỷ lệ chiếm dụng nhàn rỗi cao khiến trạm rơi sâu xuống nửa dưới bảng xếp hạng.
+   *Nguyên nhân:* Trạm có lượng giao dịch lớn ($11.154$ phiên sạc), tạo lợi thế ảo trong mô hình Entropy. Khi san bằng trọng số, nhược điểm về hiệu suất tiêu thụ thấp ($7,21$ kWh/phiên) và tỷ lệ chiếm dụng nhàn rỗi cao khiến trạm rơi sâu xuống nửa dưới bảng xếp hạng.
 
 ---
 
@@ -158,12 +158,12 @@ $$CC_i = \frac{D_i^-}{D_i^+ + D_i^-}, \quad CC_i \in [0, 1]$$
 | Kịch bản kiểm định | Cấu hình tiêu chí / Phương pháp | Số tiêu chí | Spearman $\rho$ (Entropy) | Kendall $\tau$ (Entropy) | Sai lệch thứ hạng TB | Sai lệch thứ hạng Max | Số trạm lệch $\ge 5$ bậc | Trùng khớp Top 5 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **S0: Cơ sở** | Đầy đủ $C_1 - C_6$ (Min-Max TOPSIS) | 6 | 1,0000 | 1,0000 | 0,00 | 0 | 0 | 5/5 |
-| **S1: Loại $C_2$** | Loại Tổng điện năng ($C_2 = C_1 \times C_3$) | 5 | 0,9545 | 0,8409 | 2,00 | 8 | 4 | 4/5 |
-| **S2: Loại $C_1$** | Loại Số phiên sạc ($C_1$) | 5 | 0,9228 | 0,7652 | 2,97 | 11 | 9 | 3/5 |
-| **S3: Loại $C_6$** | Loại Chiếm dụng nghiêm trọng ($C_6$) | 5 | **0,9970** | **0,9773** | **0,30** | **2** | **0** | **5/5** |
-| **S4: Loại $C_4$** | Loại Thời gian sạc hữu ích ($C_4$) | 5 | **0,9920** | **0,9470** | **0,79** | **3** | **0** | **5/5** |
-| **S5: $C_5$ trọng số** | Thay $C_5$ bằng $\sum T_{\text{idle}} / \sum T_{\text{total}}$ | 6 | **0,9987** | **0,9848** | **0,24** | **3** | **0** | **5/5** |
-| **S6: Chuẩn hóa vector** | TOPSIS kinh điển chuẩn hóa vector | 6 | 0,8870 | 0,7348 | 3,09 | 16 | 5 | 5/5 |
+| **S1: Loại $C_2$** | Loại Tổng điện năng ($C_2 = C_1 \times C_3$) | 5 | 0,9559 | 0,8447 | 2,00 | 8 | 3 | 4/5 |
+| **S2: Loại $C_1$** | Loại Số phiên sạc ($C_1$) | 5 | 0,9261 | 0,7727 | 2,85 | 11 | 7 | 3/5 |
+| **S3: Loại $C_6$** | Loại Chiếm dụng nghiêm trọng ($C_6$) | 5 | **0,9970** | **0,9811** | **0,30** | **2** | **0** | **5/5** |
+| **S4: Loại $C_4$** | Loại Thời gian sạc hữu ích ($C_4$) | 5 | **0,9920** | **0,9432** | **0,85** | **3** | **0** | **5/5** |
+| **S5: $C_5$ trọng số** | Thay $C_5$ bằng $\sum T_{\text{idle}} / \sum T_{\text{total}}$ | 6 | **0,9987** | **0,9886** | **0,18** | **2** | **0** | **5/5** |
+| **S6: Chuẩn hóa vector** | TOPSIS kinh điển chuẩn hóa vector | 6 | 0,8870 | 0,7311 | 3,09 | 16 | 6 | 5/5 |
 
 ![Biểu đồ phân tích độ nhạy](figures/hinh_3_10_phan_tich_do_nhay.png)
 *Hình 3.10. Hệ số tương quan thứ hạng Spearman và Kendall của các kịch bản kiểm định so với mô hình cơ sở S0 (Mô hình Entropy).*
@@ -172,7 +172,7 @@ $$CC_i = \frac{D_i^-}{D_i^+ + D_i^-}, \quad CC_i \in [0, 1]$$
 1. **Tính dư thừa thông tin giữa $C_5$ và $C_6$ (Kịch bản S3):** Loại bỏ $C_6$ tạo ra sự dịch chuyển thứ hạng gần như bằng không ($\rho = 0,9970$, độ lệch bình quân chỉ $0,30$ bậc, không trạm nào lệch quá 2 bậc). Điều này chứng minh $C_6$ mang thông tin trùng lặp cao với $C_5$ đúng như kết quả tương quan Pearson $r = 0,9853$.
 2. **Ảnh hưởng hạn chế của tiêu chí $C_4$ (Kịch bản S4):** Khi loại bỏ thời gian sạc bình quân $C_4$, thứ hạng mô hình Entropy gần như không đổi ($\rho = 0,9920$, Top 5 giữ nguyên $100\%$). Điều này giải tỏa lo ngại về tính mơ hồ trong định hướng lợi ích của $C_4$.
 3. **Tính bền vững của thước đo nhàn rỗi (Kịch bản S5):** Thay thế $C_5$ trung bình phiên bằng $C_{5,\text{weighted}}$ dựa trên tổng thời lượng cắm cáp cho tương quan thứ hạng lên tới $\rho = 0,9987$, khẳng định phương pháp đo lường hành vi nhàn rỗi ở cấp phiên sạc có tính đại diện xuất sắc cho tổn thất thời gian toàn mạng.
-4. **Tác động của mối quan hệ đại số $C_1 - C_2 - C_3$ (Kịch bản S1 & S2):** Loại bỏ $C_1$ hoặc $C_2$ làm giảm tương quan xuống $0,92 - 0,95$ và làm dịch chuyển một số trạm tầm trung. Điều này phản ánh thực tế rằng việc đưa cả hai biến quy mô vào mô hình Entropy đã nhân đôi sức nặng của khía cạnh quy mô nhu cầu, tạo ra một sự thiên vị nhẹ có lợi cho các cụm trạm lớn.
+4. **Tác động của mối quan hệ đại số $C_1 - C_2 - C_3$ (Kịch bản S1 & S2):** Loại bỏ $C_1$ hoặc $C_2$ làm giảm tương quan xuống $0,9261 - 0,9559$ và làm dịch chuyển một số trạm tầm trung. Điều này phản ánh thực tế rằng việc đưa cả hai biến quy mô vào mô hình Entropy đã nhân đôi sức nặng của khía cạnh quy mô nhu cầu, tạo ra một sự thiên vị nhẹ có lợi cho các cụm trạm lớn.
 
 ---
 
@@ -183,7 +183,7 @@ Kết quả xếp hạng đa tiêu chí cung cấp cơ sở phân loại rõ né
 - **Nhóm trạm kiểu mẫu (Top-tier: Hamilton #2, Webster #1, Webster #2):** Đây là các tài sản hạ tầng chủ lực hoạt động với hiệu suất tối ưu cả về lưu lượng phục vụ lẫn kỷ luật giải phóng chỗ đỗ. Cần ưu tiên duy trì lịch bảo trì định kỳ, đảm bảo độ khả dụng kỹ thuật của thiết bị luôn ở mức cao nhất.
 - **Nhóm trạm có hành vi phiên sạc chuẩn mực nhưng quy mô thấp (Ted Thompson #2, #3, #4):** Mặc dù số phiên còn thấp do vị trí địa lý hoặc đặc thù dân cư, người dùng tại đây tuân thủ thời gian đỗ rất tốt và nạp lượng điện lớn. CPO có thể xem xét các giải pháp biển báo dẫn đường hoặc truyền thông để định hướng thêm lưu lượng từ các khu vực quá tải lân cận sang các trạm này.
 - **Nhóm trạm có lưu lượng lớn nhưng tắc nghẽn nhàn rỗi cao (Cambridge #1, Bryant #2):** Các trạm này có nhu cầu sạc tự nhiên rất cao nhưng đang bị suy giảm tính sẵn sàng do tình trạng xe sạc xong đỗ ngâm chiếm chỗ. **Khuyến nghị chính sách:** Đây là đối tượng ưu tiên hàng đầu để thiết lập hệ thống camera giám sát thông minh hoặc áp dụng mức phụ phí đỗ nhàn rỗi tăng lũy tiến sau khung giờ ân hạn.
-- **Nhóm trạm cuối bảng (MPL #2, Cambridge #4):** Trạm `MPL #2` có tỷ lệ nhàn rỗi lên tới $24,2\%$ và $26,7\%$ số phiên chiếm dụng nặng, trong khi lưu lượng phục vụ rất thấp ($1.528$ phiên). Trạm `CAMBRIDGE #4` có điện năng và thời gian sạc hữu ích đều ở mức đáy mạng lưới. Đơn vị quản lý cần tiến hành khảo sát thực địa để làm rõ nguyên nhân (do quy định đỗ xe khu vực, thói quen của cơ quan lân cận hay sự cố giới hạn công suất cổng sạc).
+- **Nhóm trạm cuối bảng (MPL #2, Cambridge #4):** Trạm `MPL #2` có tỷ lệ nhàn rỗi lên tới $24,28\%$ và $26,78\%$ số phiên chiếm dụng nặng, trong khi lưu lượng phục vụ rất thấp ($1.531$ phiên). Trạm `CAMBRIDGE #4` có điện năng và thời gian sạc hữu ích đều ở mức đáy mạng lưới. Đơn vị quản lý cần tiến hành khảo sát thực địa để làm rõ nguyên nhân (do quy định đỗ xe khu vực, thói quen của cơ quan lân cận hay sự cố giới hạn công suất cổng sạc).
 
 #### 2. Giới hạn phương pháp luận của nghiên cứu
 Để đảm bảo tính trung thực khoa học, các giới hạn nội tại của khung phân tích này cần được khẳng định rõ:
